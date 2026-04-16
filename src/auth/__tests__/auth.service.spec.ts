@@ -2,6 +2,7 @@
 import { ConflictException, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { AuthService } from '../auth.service';
+import { MockLoginLogService } from '../../common/services/login-log.mock';
 import { PrismaService } from '../../prisma/prisma.service';
 import type { RegisterDto } from '../dto/register.dto';
 import type { LoginDto } from '../dto/login.dto';
@@ -42,7 +43,8 @@ describe('AuthService', () => {
       sign: jest.fn(() => 'mocked.jwt.token'),
     } as unknown as JwtService;
 
-    authService = new AuthService(prisma, jwtService);
+    const loginLogService = new MockLoginLogService();
+    authService = new AuthService(prisma, jwtService, loginLogService);
   });
 
   describe('register()', () => {

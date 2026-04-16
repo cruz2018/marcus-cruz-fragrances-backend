@@ -1,0 +1,46 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Footer matches snapshot 1`] = `
+<DocumentFragment>
+  <footer
+    class="w-full border-t bg-white mt-12"
+  >
+    <div
+      class="container mx-auto py-8 px-2 flex flex-col md:flex-row justify-between items-center"
+    >
+      <div
+        class="mb-4 md:mb-0"
+      >
+        <span
+          class="font-bold"
+        >
+          MARCUS CRUZ FRAGRANCES
+        </span>
+         © 2026
+      </div>
+      <div
+        class="flex space-x-4"
+      >
+        <a
+          class="hover:underline"
+          href="/about"
+        >
+          Om oss
+        </a>
+        <a
+          class="hover:underline"
+          href="/contact"
+        >
+          Kontakt
+        </a>
+        <a
+          class="hover:underline"
+          href="/policy"
+        >
+          Policy
+        </a>
+      </div>
+    </div>
+  </footer>
+</DocumentFragment>
+`;

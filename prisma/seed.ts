@@ -4,8 +4,8 @@ import * as bcrypt from 'bcrypt';
 const prisma = new PrismaClient();
 
 async function main() {
+  // Create admin user
   const adminPassword = await bcrypt.hash('AdminPass123', 10);
-
   await prisma.user.upsert({
     where: { email: 'admin@marcuscruz.com' },
     update: {},
@@ -15,9 +15,11 @@ async function main() {
       role: Role.ADMIN,
       firstName: 'Marcus',
       lastName: 'Cruz',
+      isActive: true,
     },
   });
 
+  // Seed collections, notes, fragrances (optional)
   const noirCollection = await prisma.collection.upsert({
     where: { slug: 'noir-collection' },
     update: {},
@@ -74,7 +76,6 @@ async function main() {
 
 main()
   .catch((error) => {
-    // eslint-disable-next-line no-console
     console.error(error);
     process.exit(1);
   })

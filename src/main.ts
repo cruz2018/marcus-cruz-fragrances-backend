@@ -18,8 +18,7 @@ async function bootstrap() {
 
   // Allow the frontend (Nuxt/Vue) to call the API from a browser
   // CORS_ORIGIN can be a comma-separated list or '*' for any origin
-  app.enableCors({ origin: process.env.CORS_ORIGIN?.split(',') ?? '*' });
-
+ app.enableCors({ origin: ['http://localhost:3000', 'http://localhost:3001'], credentials: true });
   // Prefix all routes with /api (e.g., /api/fragrances)
   app.setGlobalPrefix('api');
 
@@ -46,7 +45,8 @@ async function bootstrap() {
   SwaggerModule.setup('api/docs', app, document);
 
   // Start HTTP server (Render/Railway/Fly will provide PORT)
-  await app.listen(process.env.PORT ?? 3000);
+  const port = process.env.PORT ? parseInt(process.env.PORT, 10) : 3001;
+  await app.listen(port);
 }
 
 // Run the bootstrap function

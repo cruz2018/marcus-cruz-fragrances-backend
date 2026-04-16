@@ -1,0 +1,25 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`HeroBanner matches snapshot 1`] = `
+<DocumentFragment>
+  <section
+    class="w-full bg-yellow-50 py-12 flex flex-col items-center text-center"
+  >
+    <h2
+      class="text-3xl md:text-5xl font-bold mb-4"
+    >
+      NYHET! TARTE AU CITRON & NOT AVAILABLE
+    </h2>
+    <p
+      class="mb-6 text-lg"
+    >
+      Upptäck våra senaste dofter – fräscht, sött och unikt!
+    </p>
+    <button
+      class="bg-black text-white px-6 py-3 rounded hover:bg-gray-800 transition"
+    >
+      UPPTÄCK NU
+    </button>
+  </section>
+</DocumentFragment>
+`;

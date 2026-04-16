@@ -1,0 +1,9 @@
+// Prisma schema addition for login logs
+// Add this to your schema.prisma file
+model LoginLog {
+  id        Int      @id @default(autoincrement())
+  email     String
+  success   Boolean
+  ip        String?
+  timestamp DateTime @default(now())
+}

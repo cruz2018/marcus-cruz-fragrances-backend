@@ -1,3 +1,12 @@
+model LoginLog {
+  id        String   @id @default(cuid())
+  email     String
+  success   Boolean
+  ip        String?
+  timestamp DateTime @default(now())
+
+  @@schema("public")
+}
 generator client {
   provider = "prisma-client-js"
 }
@@ -6,11 +15,14 @@ datasource db {
   provider  = "postgresql"
   url       = env("DATABASE_URL")
   directUrl = env("DIRECT_URL")
+  schemas   = ["public"]
 }
 
 enum Role {
   USER
   ADMIN
+
+  @@schema("public")
 }
 
 enum OrderStatus {
@@ -18,12 +30,16 @@ enum OrderStatus {
   PAID
   SHIPPED
   CANCELLED
+
+  @@schema("public")
 }
 
 enum NoteType {
   TOP
   HEART
   BASE
+
+  @@schema("public")
 }
 
 model User {
@@ -37,6 +53,8 @@ model User {
   createdAt    DateTime    @default(now())
   updatedAt    DateTime    @updatedAt
   orders       Order[]
+
+  @@schema("public")
 }
 
 model Collection {
@@ -50,6 +68,7 @@ model Collection {
   fragrances  Fragrance[]
 
   @@index([isActive])
+  @@schema("public")
 }
 
 model Note {
@@ -59,6 +78,8 @@ model Note {
   createdAt DateTime    @default(now())
   updatedAt DateTime    @updatedAt
   fragrances FragranceNote[]
+
+  @@schema("public")
 }
 
 model Fragrance {
@@ -85,6 +106,7 @@ model Fragrance {
   @@index([priceCents])
   @@index([concentration])
   @@index([createdAt])
+  @@schema("public")
 }
 
 model FragranceNote {
@@ -97,6 +119,7 @@ model FragranceNote {
 
   @@unique([fragranceId, noteId, type])
   @@index([noteId])
+  @@schema("public")
 }
 
 model Order {
@@ -113,6 +136,7 @@ model Order {
 
   @@index([userId])
   @@index([status])
+  @@schema("public")
 }
 
 model OrderItem {
@@ -126,4 +150,5 @@ model OrderItem {
 
   @@index([orderId])
   @@index([fragranceId])
+  @@schema("public")
 }

@@ -11,6 +11,8 @@ import { FragrancesModule } from './fragrances/fragrances.module';
 import { NotesModule } from './notes/notes.module';
 import { CollectionsModule } from './collections/collections.module';
 import { OrdersModule } from './orders/orders.module';
+import { LoginLogController } from './admin/login-log.controller';
+import { LoginLogService } from './common/services/login-log.service';
 
 @Module({
   imports: [
@@ -41,11 +43,10 @@ import { OrdersModule } from './orders/orders.module';
     OrdersModule,
   ],
   // Root controller for health and default routes
-  controllers: [AppController],
+  controllers: [AppController, LoginLogController],
   providers: [
-    // Root service (placeholder for app-level helpers)
     AppService,
-    // Apply throttling guard globally to all routes
+    LoginLogService,
     {
       provide: APP_GUARD,
       useClass: ThrottlerGuard,

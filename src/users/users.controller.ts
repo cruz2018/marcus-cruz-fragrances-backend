@@ -11,17 +11,25 @@ import { RolesGuard } from '../common/guards/roles.guard';
 @ApiTags('users')
 @Controller('users')
 export class UsersController {
+  // UsersService provides user lookup and listing logic.
   constructor(private readonly usersService: UsersService) {}
 
+  // GET /api/users/me
+  // Protected endpoint: returns the currently authenticated user's profile.
+  // If no valid JWT is provided, JwtAuthGuard blocks the request with 401.
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @Get('me')
   @ApiOperation({ summary: 'Get current user profile' })
   @ApiResponse({ status: 200, description: 'User profile' })
   me(@CurrentUser() user: JwtPayload) {
+    // The CurrentUser decorator reads the JWT payload and provides the user id.
     return this.usersService.findById(user.sub);
   }
 
+  // GET /api/users/admin
+  // Admin-only endpoint: lists all users.
+  // JwtAuthGuard checks login; RolesGuard checks ADMIN role.
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.ADMIN)
   @ApiBearerAuth()

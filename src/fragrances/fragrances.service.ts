@@ -65,6 +65,9 @@ export class FragrancesService {
     const page = query.page ?? 1;
     const skip = (page - 1) * limit;
 
+    // If page=1 and limit=12, skip=0 and take=12 (first page).
+    // If page=2 and limit=12, skip=12 (second page), etc.
+
     // Query with related collection + notes for richer responses.
     return this.prisma.fragrance.findMany({
       where,
@@ -82,6 +85,7 @@ export class FragrancesService {
    * Public detail lookup by slug (only active items).
    */
   getPublicBySlug(slug: string) {
+    // Returns the first active fragrance matching the slug, or null if not found.
     return this.prisma.fragrance.findFirst({
       where: { slug, isActive: true },
       include: { collection: true, notes: { include: { note: true } } },
@@ -116,6 +120,7 @@ export class FragrancesService {
         isFeatured: dto.isFeatured ?? false,
         collectionId: dto.collectionId,
         // Many-to-many notes: create join records if provided.
+        // If notes is empty/undefined, we skip creating links.
         notes: dto.notes
           ? {
               create: dto.notes.map((note) => ({
@@ -144,6 +149,7 @@ export class FragrancesService {
         where: { id },
         data: {
           // Only provided fields get updated (undefined is ignored by Prisma).
+          // This allows partial updates without overwriting other fields.
           name: dto.name,
           slug: dto.slug,
           description: dto.description,

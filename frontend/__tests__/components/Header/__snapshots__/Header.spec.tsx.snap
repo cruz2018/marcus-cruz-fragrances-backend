@@ -1,0 +1,77 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Header matches snapshot 1`] = `
+<DocumentFragment>
+  <header
+    class="w-full border-b bg-white"
+  >
+    <div
+      class="container mx-auto flex items-center justify-between py-4 px-2"
+    >
+      <div
+        class="font-bold text-xl tracking-widest"
+      >
+        MARCUS CRUZ
+      </div>
+      <nav
+        class="space-x-6 hidden md:flex"
+      >
+        <a
+          class="hover:underline"
+          href="/"
+        >
+          Parfymer
+        </a>
+        <a
+          class="hover:underline"
+          href="/news"
+        >
+          Nyheter
+        </a>
+        <a
+          class="hover:underline"
+          href="/bestsellers"
+        >
+          Bästsäljare
+        </a>
+        <a
+          class="hover:underline"
+          href="/guide"
+        >
+          Parfymguide
+        </a>
+        <a
+          class="hover:underline"
+          href="/journal"
+        >
+          Journal
+        </a>
+      </nav>
+      <div
+        class="flex items-center space-x-4"
+      >
+        <button
+          aria-label="Account"
+          class="hover:text-gray-700"
+        >
+          <span
+            class="material-icons"
+          >
+            person
+          </span>
+        </button>
+        <button
+          aria-label="Cart"
+          class="hover:text-gray-700"
+        >
+          <span
+            class="material-icons"
+          >
+            shopping_cart
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+</DocumentFragment>
+`;

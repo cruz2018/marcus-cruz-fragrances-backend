@@ -1,0 +1,1 @@
+// This file is intentionally disabled to prevent Jest from loading frontend config during backend test runs.
