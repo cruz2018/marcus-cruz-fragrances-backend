@@ -53,7 +53,7 @@ describe('Auth Registration Integration', () => {
       .post('/auth/register')
       .send({ email: 'duplicate@example.com', password: 'Test1234' });
 
-    expect(response.status).toBeGreaterThanOrEqual(400);
+    expect(response.status).toBe(409);
     const users = await prisma.user.findMany({ where: { email: 'duplicate@example.com' } });
     expect(users.length).toBe(1);
   });

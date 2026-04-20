@@ -66,7 +66,7 @@ describe('AuthService', () => {
       expect(prisma.user.findUnique).toHaveBeenCalledWith({ where: { email: dto.email } });
       expect(bcrypt.hash).toHaveBeenCalledWith(dto.password, 10);
       expect(prisma.user.create).toHaveBeenCalled();
-      expect(result).toEqual({ accessToken: 'mocked.jwt.token' });
+      expect(result).toEqual({ access_token: 'mocked.jwt.token' });
     });
 
     it('throws ConflictException when email already exists', async () => {
@@ -100,7 +100,7 @@ describe('AuthService', () => {
       // Assert
       expect(prisma.user.findUnique).toHaveBeenCalledWith({ where: { email: dto.email } });
       expect(bcrypt.compare).toHaveBeenCalledWith(dto.password, 'hashed');
-      expect(result).toEqual({ accessToken: 'mocked.jwt.token' });
+      expect(result).toEqual({ access_token: 'mocked.jwt.token' });
     });
 
     it('throws UnauthorizedException when user does not exist', async () => {
