@@ -73,7 +73,7 @@ export class AuthService {
     // Build JWT payload used by guards.
     const payload: JwtPayload = { sub: userId, email, role: role as JwtPayload['role'] };
     return {
-      accessToken: this.jwtService.sign(payload),
+      access_token: this.jwtService.sign(payload),
     };
   }
 }

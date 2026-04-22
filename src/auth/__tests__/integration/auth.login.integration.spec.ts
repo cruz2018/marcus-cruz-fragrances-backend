@@ -1,42 +1,31 @@
-  it('returns 404 when fetching a non-existent login log by ID', async () => {
-    // Register and login as admin to get a valid JWT (if required by your API)
-    await request(app.getHttpServer())
-      .post('/auth/register')
-      .send({ email: 'admin404@example.com', password: 'Test1234' });
-
-    const loginRes = await request(app.getHttpServer())
-      .post('/auth/login')
-      .send({ email: 'admin404@example.com', password: 'Test1234' });
-
-    const token = loginRes.body?.access_token || loginRes.body?.token;
-    expect(token).toBeDefined();
-
-    // Use a clearly non-existent ID (e.g., a UUID or large number)
-    const nonExistentId = '99999999-9999-9999-9999-999999999999';
-
-    const res = await request(app.getHttpServer())
-      .get(`/auth/login-logs/${nonExistentId}`)
-      .set('Authorization', `Bearer ${token}`)
-      .expect(404);
-
-    expect(res.body.message || res.body.error).toMatch(/not found|does not exist/i);
-  });
-require('dotenv').config({ path: '.env' });
-process.env.DATABASE_URL = process.env.DATABASE_URL_TEST || process.env.DATABASE_URL;
-console.log('DB URL:', process.env.DATABASE_URL);
-
 
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { AppModule } from '../../../app.module';
 import { PrismaService } from '../../../prisma/prisma.service';
-import jwtDecode from 'jwt-decode';
+import { jwtDecode } from 'jwt-decode';
 import { createUser, createAdmin } from '../../../../test-utils/userFactory';
+import { getAdminToken } from '../../../../test-utils/auth';
+
+require('dotenv').config({ path: '.env' });
+process.env.DATABASE_URL = process.env.DATABASE_URL_TEST || process.env.DATABASE_URL;
+console.log('DB URL:', process.env.DATABASE_URL);
 
 describe('Auth Login Integration', () => {
   let app: INestApplication;
   let prisma: PrismaService;
+
+  it('returns 404 when fetching a non-existent login log by ID', async () => {
+    const token = await getAdminToken(app);
+    expect(token).toBeDefined();
+    const nonExistentId = '99999999-9999-9999-9999-999999999999';
+    const res = await request(app.getHttpServer())
+      .get(`/admin/login-loggar/${nonExistentId}`)
+      .set('Authorization', `Bearer ${token}`)
+      .expect(404);
+    expect(res.body.message || res.body.error).toMatch(/not found|does not exist/i);
+  });
 
   beforeEach(async () => {
     const dbNameResult = await prisma.$queryRaw<{ current_database: string }[]>`SELECT current_database();`;
@@ -193,9 +182,11 @@ describe('Auth Login Integration', () => {
     expect(logs.length).toBeGreaterThan(0);
     const logId = logs[0].id;
 
-    // Fetch the log by ID via API (replace with your actual endpoint if different)
+    // Use admin token to fetch the log
+    const token = await getAdminToken(app);
     const res = await request(app.getHttpServer())
-      .get(`/auth/login-logs/${logId}`)
+      .get(`/admin/login-loggar/${logId}`)
+      .set('Authorization', `Bearer ${token}`)
       .expect(200);
 
     expect(res.body).toHaveProperty('id', logId);

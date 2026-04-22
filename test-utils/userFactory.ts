@@ -3,24 +3,34 @@ import { PrismaClient, User } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
-export async function createUser(overrides: Partial<User> = {}) {
+
+import * as bcrypt from 'bcrypt';
+
+export async function createUser(overrides: Partial<User> & { password?: string } = {}) {
+  const password = overrides.password || 'Test1234';
+  const passwordHash = await bcrypt.hash(password, 10);
+  const { password: _pw, ...rest } = overrides;
   return prisma.user.create({
     data: {
       email: overrides.email || `user_${Date.now()}@example.com`,
-      password: overrides.password || 'Test1234',
+      passwordHash,
       role: overrides.role || 'USER',
-      ...overrides,
+      ...rest,
     },
   });
 }
 
-export async function createAdmin(overrides: Partial<User> = {}) {
+
+export async function createAdmin(overrides: Partial<User> & { password?: string } = {}) {
+  const password = overrides.password || 'AdminPass123';
+  const passwordHash = await bcrypt.hash(password, 10);
+  const { password: _pw, ...rest } = overrides;
   return prisma.user.create({
     data: {
       email: overrides.email || `admin_${Date.now()}@example.com`,
-      password: overrides.password || 'AdminPass123',
+      passwordHash,
       role: 'ADMIN',
-      ...overrides,
+      ...rest,
     },
   });
 }
