@@ -27,6 +27,8 @@ jobs:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/marcus_cruz_fragrances_test?schema=public
       DIRECT_URL: postgresql://postgres:postgres@localhost:5432/marcus_cruz_fragrances_test?schema=public
       NODE_ENV: test
+      JWT_SECRET: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjbW8wcmVxZXIwMDAzemZuOG50c2k0MW85IiwiZW1haWwiOiJhZG1pbkBtYXJjdXNjcnV6LmNvbSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc3NjM4MzA0NCwiZXhwIjoxNzc2OTg3ODQ0fQ.H4F-f232BevSNrb_hjWrRPawaYivTbQNlw773ZqwVFw
+      JWT_EXPIRES_IN: 7d
     steps:
       - name: Checkout
         uses: actions/checkout@v4
