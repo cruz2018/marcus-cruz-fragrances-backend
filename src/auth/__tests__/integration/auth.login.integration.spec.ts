@@ -44,7 +44,9 @@ describe('Auth Login Integration', () => {
   });
 
   afterAll(async () => {
-    await app.close();
+    if (app) {
+      await app.close();
+    }
   });
 
   it('logs login attempt to database', async () => {

@@ -31,7 +31,9 @@ describe('Auth Registration Integration', () => {
   });
 
   afterAll(async () => {
-    await app.close();
+    if (app) {
+      await app.close();
+    }
   });
 
   it('registers a new user successfully', async () => {

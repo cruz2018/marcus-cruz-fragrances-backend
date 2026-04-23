@@ -35,7 +35,9 @@ describe('Auth Edge Cases Integration', () => {
   });
 
   afterAll(async () => {
-    await app.close();
+    if (app) {
+      await app.close();
+    }
   });
 
   it('returns error when registering with invalid email format', async () => {

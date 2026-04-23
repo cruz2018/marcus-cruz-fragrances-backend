@@ -21,7 +21,9 @@ describe('AppController (Integration)', () => {
   });
 
   afterAll(async () => {
-    await app.close();
+    if (app) {
+      await app.close();
+    }
   });
 
   it('GET /health ska returnera 200 och status ok', async () => {
